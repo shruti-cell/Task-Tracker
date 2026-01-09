@@ -1,0 +1,36 @@
+<div class="task-item" [class.completed-task]="task.completed">
+  <div class="task-content">
+    <button
+      type="button"
+      class="checkbox"
+      [class.checked]="task.completed"
+      (click)="onToggle()"
+      [attr.aria-label]="task.completed ? 'Mark as pending' : 'Mark as completed'"
+    >
+      <svg
+        *ngIf="task.completed"
+        class="check-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+      >
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </button>
+    <div class="task-details">
+      <p class="task-title" [class.strikethrough]="task.completed">
+        {{ task.title }}
+      </p>
+      <div class="task-meta">
+        <span class="task-status" [class]="statusClass">
+          {{ status }}
+        </span>
+        <span class="task-date">
+          {{ task.createdAt | date: 'short' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+

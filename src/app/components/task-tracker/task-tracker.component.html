@@ -1,0 +1,68 @@
+<div class="task-tracker-container">
+  <div class="task-input-section">
+    <div class="input-wrapper">
+      <input
+        type="text"
+        [(ngModel)]="newTaskTitle"
+        (keyup.enter)="addTask()"
+        placeholder="Enter a new task..."
+        class="task-input"
+        maxlength="200"
+      />
+      <button
+        type="button"
+        (click)="addTask()"
+        class="add-button"
+        [disabled]="!newTaskTitle.trim()"
+      >
+        <span class="button-icon">+</span>
+        Add Task
+      </button>
+    </div>
+  </div>
+
+  <div class="filter-tabs" *ngIf="totalTasksCount > 0">
+    <button
+      type="button"
+      class="tab-button"
+      [class.active]="activeFilter === 'all'"
+      (click)="setFilter('all')"
+    >
+      <span class="tab-label">Total</span>
+      <span class="tab-count">{{ totalTasksCount }}</span>
+    </button>
+    <button
+      type="button"
+      class="tab-button"
+      [class.active]="activeFilter === 'pending'"
+      (click)="setFilter('pending')"
+    >
+      <span class="tab-label">Pending</span>
+      <span class="tab-count pending">{{ pendingTasksCount }}</span>
+    </button>
+    <button
+      type="button"
+      class="tab-button"
+      [class.active]="activeFilter === 'completed'"
+      (click)="setFilter('completed')"
+    >
+      <span class="tab-label">Completed</span>
+      <span class="tab-count completed">{{ completedTasksCount }}</span>
+    </button>
+  </div>
+
+  <div class="tasks-list" *ngIf="!isEmpty">
+    <app-task-item
+      *ngFor="let task of displayTasks"
+      [task]="task"
+      (toggle)="onTaskToggle(task.id)"
+    ></app-task-item>
+  </div>
+
+  <div class="empty-state" *ngIf="isEmpty">
+    <div class="empty-icon">📝</div>
+    <h3>{{ activeFilter === 'all' ? 'No tasks yet' : activeFilter === 'pending' ? 'No pending tasks' : 'No completed tasks' }}</h3>
+    <p>{{ emptyStateMessage }}</p>
+  </div>
+</div>
+
